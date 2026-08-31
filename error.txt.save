@@ -1,0 +1,15 @@
+sqlalchemy.exc.OperationalError
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: mentors
+[SQL: SELECT mentors.id AS mentors_id, mentors.name AS mentors_name, mentors.year AS mentors_year, mentors.major AS mentors_major, mentors.company_or_lab AS mentors_company_or_lab, mentors.short_bio AS mentors_short_bio, mentors.bio AS mentors_bio, mentors.tags AS mentors_tags, mentors.photo_url AS mentors_photo_url, mentors.calendly_link AS mentors_calendly_link, mentors.price AS mentors_price, mentors.session_format AS mentors_session_format, mentors.max_capacity AS mentors_max_capacity, mentors.active AS mentors_active, mentors.created_at AS mentors_created_at 
+sqlalchemy.exc.OperationalError
+sqlalchemy.exc.OperationalError: (sqlite3.OperationalError) no such table: mentors
+[SQL: SELECT mentors.id AS mentors_id, mentors.name AS mentors_name, mentors.year AS mentors_year, mentors.major AS mentors_major, mentors.company_or_lab AS mentors_company_or_lab, mentors.short_bio AS mentors_short_bio, mentors.bio AS mentors_bio, mentors.tags AS mentors_tags, mentors.photo_url AS mentors_photo_url, mentors.calendly_link AS mentors_calendly_link, mentors.price AS mentors_price, mentors.session_format AS mentors_session_format, mentors.max_capacity AS mentors_max_capacity, mentors.active AS mentors_active, mentors.created_at AS mentors_created_at 
+FROM mentors 
+WHERE mentors.active = 1 ORDER BY mentors.id ASC
+ LIMIT ? OFFSET ?]
+[parameters: (3, 0)]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+
+
+`

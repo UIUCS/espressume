@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}{{ mentor.name }} ({{ mentor.table_number }}) — Espressume{% endblock %}
+
+{% block extra_head %}
+<!-- Calendly widget JS -->
+<script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    
+    <!-- Back Link -->
+    <div>
+        <a href="{{ url_for('index') }}#menu" class="text-xs font-mono text-stone-500 hover:text-stone-900 flex items-center space-x-1">
+            <span>← Back to the menu</span>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Left: Mentor Info & Bio -->
+        <div class="lg:col-span-7 space-y-6">
+            <div class="border border-cream-border rounded-2xl p-6 sm:p-8 bg-cream-surface space-y-5 shadow-sm">
+                
+                <div class="flex items-start space-x-5">
+                    <div class="coffee-ring-frame flex-shrink-0 mt-1">
+                        <img src="{{ mentor.photo_url }}" alt="{{ mentor.name }}" class="w-16 h-16 rounded-full object-cover border border-stone-200 grayscale contrast-125">
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <div class="flex items-center space-x-2">
+                            <span class="font-mono text-[10px] uppercase tracking-wider bg-stone-900 text-white px-2 py-0.5 rounded font-bold">
+                                {{ mentor.table_number }}
+                            </span>
+                            <span class="font-mono text-[10px] uppercase tracking-wider text-terracotta bg-terracotta-soft px-2 py-0.5 rounded font-semibold border border-terracotta-border">
+                                {{ mentor.roast_level }}
+                            </span>
+                        </div>
+                        <h1 class="text-2xl sm:text-3xl font-serif font-bold text-stone-900 pt-0.5">{{ mentor.name }}</h1>
+                        <p class="text-xs font-mono text-stone-600">{{ mentor.major }}</p>
+                        <p class="text-xs font-mono font-semibold text-stone-900">{{ mentor.company_or_lab }}</p>
+                    </div>
+                </div>
+
+                <div class="bg-cream-card border border-cream-border p-3.5 rounded-xl text-xs font-mono text-stone-800">
+                    "{{ mentor.short_bio }}"
+                </div>
+
+                <div class="space-y-2 pt-2">
+                    <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-stone-400">Background & Recruiting Path</h3>
+                    <div class="text-xs text-stone-700 leading-relaxed space-y-2 whitespace-pre-line font-sans">
+                        {{ mentor.bio }}
+                    </div>
+                </div>
+
+                <div class="space-y-2 pt-4 border-t border-cream-border">
+                    <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-stone-400">Discussion Topics</h3>
+                    <div class="flex flex-wrap gap-1.5">
+                        {% for tag in mentor.tag_list %}
+                            <span class="text-[10px] font-mono bg-cream-card text-stone-700 px-2.5 py-0.5 rounded border border-cream-border">
+                                #{{ tag }}
+                            </span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Group Chat Table Specs -->
+            <div class="border border-cream-border rounded-xl p-5 bg-cream-card font-mono text-xs space-y-2 shadow-sm">
+                <div class="font-bold flex items-center justify-between">
+                    <span class="tracking-wider uppercase text-terracotta">{{ mentor.table_number }} Specifications</span>
+                    <span class="bg-stone-900 text-white px-2 py-0.5 rounded text-[10px]">${{ mentor.price }} / seat</span>
+                </div>
+                <ul class="text-stone-600 space-y-1 text-[11px] list-disc list-inside font-sans">
+                    <li>45-minute virtual group chat on Zoom</li>
+                    <li>Capped at 4–5 students per table for genuine conversation</li>
+                    <li>Bring your resume or specific course questions for direct advice</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Right: Booking Action & Calendly Widget -->
+        <div class="lg:col-span-5 space-y-6">
+            <div class="border border-cream-border rounded-2xl p-5 bg-cream-surface space-y-4 sticky top-20 shadow-sm">
+                <div class="flex items-center justify-between pb-3 border-b border-cream-border font-mono text-xs">
+                    <span class="text-stone-500">Reserve a Seat</span>
+                    <span class="font-bold text-stone-900">${{ mentor.price }} / person</span>
+                </div>
+
+                <a href="{{ url_for('book', mentor_id=mentor.id) }}" class="w-full block text-center bg-stone-900 hover:bg-terracotta text-white font-medium py-3 px-4 rounded-lg text-xs font-mono transition-colors shadow-sm">
+                    Pull up a chair →
+                </a>
+
+                <!-- Inline Calendly Widget -->
+                <div class="pt-4 border-t border-cream-border space-y-2">
+                    <div class="flex items-center justify-between text-xs font-mono">
+                        <span class="text-stone-500">Table Availability</span>
+                        <a href="{{ mentor.calendly_link }}" target="_blank" rel="noopener noreferrer" class="text-stone-900 hover:underline text-[10px]">
+                            Open Calendly ↗
+                        </a>
+                    </div>
+                    <div class="calendly-inline-widget rounded-xl overflow-hidden border border-cream-border bg-white" 
+                         data-url="{{ mentor.calendly_link }}?hide_gdpr_banner=1&background_color=FFFFFF&text_color=1C1917&primary_color=B85333" 
+                         style="min-width:300px;height:520px;">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

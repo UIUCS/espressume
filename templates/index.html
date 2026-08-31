@@ -1,0 +1,193 @@
+{% extends "base.html" %}
+
+{% block title %}Espressume — UIUC Upperclassmen Coffee Chats{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+    
+    <!-- Hero / Editorial Masthead Section -->
+    <div class="border border-cream-border rounded-2xl p-6 sm:p-10 bg-cream-surface shadow-sm space-y-8 relative overflow-hidden">
+        
+        <div class="space-y-4 max-w-3xl">
+            <div class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta flex items-center space-x-2 font-semibold">
+                <span class="w-2 h-2 rounded-full border border-terracotta"></span>
+                <span>The Daily Board • UIUC Peer Mentorship</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-serif font-bold tracking-tight text-stone-900 leading-[1.15]">
+                Ask UIUC upperclassmen anything.<br>
+                <span class="italic text-terracotta font-normal">Small group coffee chats</span> over Zoom.
+            </h1>
+
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed max-w-2xl font-sans">
+                Unfiltered advice from juniors & seniors who navigated tech recruiting, research labs, and grueling courses. 4–5 students per table so costs stay at $10.
+            </p>
+        </div>
+
+        <!-- Spec Summary Board -->
+        <div class="grid grid-cols-3 gap-3 p-4 rounded-xl bg-cream-card border border-cream-border font-mono text-xs max-w-xl">
+            <div>
+                <span class="text-stone-500 block text-[10px] uppercase tracking-wider">Table Size</span>
+                <span class="font-bold text-stone-900 text-sm">4–5 Students</span>
+            </div>
+            <div>
+                <span class="text-stone-500 block text-[10px] uppercase tracking-wider">Cover</span>
+                <span class="font-bold text-stone-900 text-sm">$10 / seat</span>
+            </div>
+            <div>
+                <span class="text-stone-500 block text-[10px] uppercase tracking-wider">Duration</span>
+                <span class="font-bold text-stone-900 text-sm">45 Minutes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- The Menu / Roster Section -->
+    <div id="menu" class="space-y-6 pt-2">
+        
+        <!-- "What's on the menu?" Filter Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-cream-border">
+            <div>
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Today's Roster</span>
+                <h2 class="text-2xl sm:text-3xl font-serif font-bold text-stone-900 mt-1">What's on the menu?</h2>
+                <p class="text-xs font-mono text-stone-500 mt-0.5">Select a blend or college to find your table.</p>
+            </div>
+
+            <!-- Major Dropdown & Roast Filter -->
+            <form method="GET" action="{{ url_for('index') }}#menu" class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                <!-- Major Dropdown -->
+                <select name="major" onchange="this.form.submit()" class="px-3 py-2 rounded-lg border border-cream-border bg-cream-surface text-stone-900 focus:outline-none focus:border-stone-900 cursor-pointer font-medium shadow-sm">
+                    <option value="">All Colleges & Majors</option>
+                    {% for val, label in major_options %}
+                        <option value="{{ val }}" {% if selected_major == val %}selected{% endif %}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+
+                <!-- Roast Filter -->
+                <select name="roast" onchange="this.form.submit()" class="px-3 py-2 rounded-lg border border-cream-border bg-cream-surface text-stone-900 focus:outline-none focus:border-stone-900 cursor-pointer font-medium shadow-sm">
+                    <option value="">All Blends (Years)</option>
+                    <option value="Medium" {% if selected_roast == 'Medium' %}selected{% endif %}>Medium Roast (Juniors)</option>
+                    <option value="Dark" {% if selected_roast == 'Dark' %}selected{% endif %}>Dark Roast (Seniors)</option>
+                </select>
+
+                {% if selected_tag %}
+                    <input type="hidden" name="tag" value="{{ selected_tag }}">
+                {% endif %}
+
+                {% if selected_major or selected_tag or selected_roast %}
+                    <a href="{{ url_for('index') }}#menu" class="px-2 py-1 text-stone-500 hover:text-stone-900 text-xs underline">
+                        Reset
+                    </a>
+                {% endif %}
+            </form>
+        </div>
+
+        <!-- Quick Topics Pill Selector (4 minimal options) -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <span class="text-stone-500 text-[11px] uppercase tracking-wider">Topics:</span>
+            <a href="{{ url_for('index', major=selected_major, roast=selected_roast) }}#menu" class="px-3 py-1 rounded-md text-xs transition-colors {% if not selected_tag %}bg-stone-900 text-white font-medium{% else %}bg-cream-card hover:bg-cream-muted text-stone-700 border border-cream-border{% endif %}">
+                All
+            </a>
+            {% for tag in curated_tags %}
+                <a href="{{ url_for('index', tag=tag, major=selected_major, roast=selected_roast) }}#menu" class="px-3 py-1 rounded-md text-xs transition-colors {% if selected_tag == tag %}bg-terracotta text-white font-medium{% else %}bg-cream-card hover:bg-cream-muted text-stone-700 border border-cream-border{% endif %}">
+                    {{ tag }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <!-- Menu Board Items (Printed Café Menu with Dot Leaders) -->
+        {% if mentors %}
+            <div class="divide-y divide-cream-border border-t border-b border-cream-border bg-cream-surface rounded-2xl px-5 sm:px-8 border shadow-sm">
+                {% for mentor in mentors %}
+                    <div class="py-6 sm:py-7 flex flex-col sm:flex-row sm:items-start justify-between gap-6 group hover:bg-cream-card/50 -mx-3 sm:-mx-6 px-3 sm:px-6 rounded-xl transition-colors">
+                        
+                        <!-- Left: Avatar with Coffee Ring Frame + Profile Info -->
+                        <div class="flex items-start space-x-4 flex-1">
+                            <div class="coffee-ring-frame flex-shrink-0 mt-0.5">
+                                <img src="{{ mentor.photo_url }}" alt="{{ mentor.name }}" class="w-14 h-14 rounded-full object-cover grayscale contrast-125 border border-stone-200">
+                            </div>
+
+                            <div class="flex-1 min-w-0">
+                                <!-- Name, Dot Leader, Price -->
+                                <div class="flex items-baseline justify-between">
+                                    <div class="flex items-baseline space-x-2 truncate">
+                                        <h3 class="font-serif font-bold text-xl text-stone-900 group-hover:text-terracotta transition-colors">{{ mentor.name }}</h3>
+                                        <span class="font-mono text-[10px] text-stone-500 uppercase tracking-widest font-semibold">{{ mentor.table_number }}</span>
+                                    </div>
+                                    <span class="dot-leader hidden sm:inline-block flex-1 mx-3"></span>
+                                    <span class="font-mono text-sm font-bold text-stone-900 whitespace-nowrap">${{ mentor.price }} / seat</span>
+                                </div>
+
+                                <!-- Specialty / Roast / Major -->
+                                <div class="flex flex-wrap items-center gap-2 mt-1 font-mono text-xs">
+                                    <span class="text-terracotta font-semibold">{{ mentor.roast_level }}</span>
+                                    <span class="text-stone-300">•</span>
+                                    <span class="text-stone-600">{{ mentor.major }}</span>
+                                    <span class="text-stone-300">•</span>
+                                    <span class="text-stone-900 font-medium bg-cream-muted px-2 py-0.5 rounded border border-cream-border">{{ mentor.company_or_lab }}</span>
+                                </div>
+
+                                <!-- Description -->
+                                <p class="text-xs text-stone-600 leading-relaxed mt-2 max-w-2xl font-sans">
+                                    {{ mentor.short_bio }}
+                                </p>
+
+                                <!-- Curated Tag Badges (Max 2) -->
+                                <div class="flex flex-wrap gap-1.5 mt-2.5">
+                                    {% for tag in mentor.tag_list[:2] %}
+                                        <span class="text-[10px] font-mono text-stone-600 bg-cream-muted px-2 py-0.5 rounded border border-cream-border">
+                                            #{{ tag }}
+                                        </span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Action Button -->
+                        <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-3 pt-2 sm:pt-0 sm:self-center flex-shrink-0">
+                            <span class="sm:hidden font-mono text-sm font-bold text-stone-900">${{ mentor.price }} / seat</span>
+                            <div class="flex items-center space-x-2">
+                                <a href="{{ url_for('mentor_detail', mentor_id=mentor.id) }}" class="text-xs font-mono text-stone-600 hover:text-stone-900 px-3 py-1.5 rounded-lg border border-cream-border bg-cream-card hover:bg-white transition-colors">
+                                    Table Details
+                                </a>
+                                <a href="{{ url_for('book', mentor_id=mentor.id) }}" class="text-xs font-mono font-medium text-white bg-stone-900 hover:bg-terracotta px-3.5 py-1.5 rounded-lg transition-colors whitespace-nowrap shadow-sm">
+                                    Pull up a chair →
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-center py-16 border border-dashed border-cream-border bg-cream-surface rounded-2xl p-8 font-mono text-xs text-stone-500 space-y-2">
+                <p class="text-sm font-serif text-stone-800 font-bold">The café's quiet right now.</p>
+                <p>No mentors found matching your filter selection.</p>
+                <a href="{{ url_for('index') }}#menu" class="inline-block mt-3 bg-stone-900 text-white px-4 py-2 rounded-lg text-xs">
+                    Reset Filter
+                </a>
+            </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Waitlist / Host Section -->
+    <div class="border border-cream-border rounded-2xl p-6 sm:p-8 bg-cream-surface shadow-sm space-y-4">
+        <div class="max-w-xl">
+            <h3 class="text-lg font-serif font-bold text-stone-900">Want to host a table or request a topic?</h3>
+            <p class="text-xs text-stone-600 font-sans mt-1">Leave your Illinois email. Upperclassmen earn ~$40–$50 per session hosting small groups; students get first pick of newly listed tables.</p>
+        </div>
+
+        <form action="{{ url_for('join_waitlist') }}" method="POST" class="flex flex-col sm:flex-row gap-2 max-w-lg font-mono text-xs">
+            <input type="email" name="email" required placeholder="netid@illinois.edu" class="flex-1 px-3.5 py-2.5 rounded-lg border border-cream-border bg-cream-card text-stone-900 focus:outline-none focus:border-stone-900">
+            <select name="role" class="px-3 py-2.5 rounded-lg border border-cream-border bg-cream-card text-stone-900 focus:outline-none focus:border-stone-900">
+                <option value="underclassman">Student (Seeking Advice)</option>
+                <option value="upperclassman_host">Junior / Senior (Host Table)</option>
+            </select>
+            <button type="submit" class="bg-stone-900 text-white hover:bg-terracotta px-4 py-2.5 rounded-lg font-semibold transition-colors whitespace-nowrap shadow-sm">
+                Join Noticeboard
+            </button>
+        </form>
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#FAF8F5]">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Espressume — UIUC Peer Mentorship{% endblock %}</title>
+    
+    <!-- Google Fonts: Fraunces (Warm Editorial Serif) + Inter (Clean UI Sans) + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            950: '#12100E',
+                            900: '#1C1917',   /* Near-black */
+                            800: '#2C2724',
+                            700: '#48423D',
+                            600: '#5C544E',
+                            500: '#756D66',
+                            400: '#A19890',
+                            300: '#C7BFB7',
+                            200: '#E4DDD5',
+                            100: '#EFEBE4',
+                            50: '#F7F4EE'
+                        },
+                        cream: {
+                            DEFAULT: '#FAF8F5', /* Luminous warm cream base */
+                            surface: '#FFFFFF',
+                            card: '#FBF9F6',
+                            muted: '#F2EDE4',
+                            border: '#E8E2D9'
+                        },
+                        terracotta: {
+                            DEFAULT: '#B85333', /* Refined warm terracotta accent */
+                            hover: '#9E4427',
+                            soft: '#FAF0EB',
+                            border: '#E8CFC5'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        ::selection {
+            background-color: #B85333;
+            color: #FAF8F5;
+        }
+
+        /* Velvety subtle paper grain */
+        .paper-grain {
+            position: relative;
+        }
+        .paper-grain::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 999;
+            opacity: 0.022;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Delicate Coffee Ring frame */
+        .coffee-ring-frame {
+            position: relative;
+            display: inline-block;
+        }
+        .coffee-ring-frame::after {
+            content: "";
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(184, 83, 51, 0.45);
+            pointer-events: none;
+        }
+
+        /* Refined dot leader for menu */
+        .dot-leader {
+            border-bottom: 1.5px dotted #D6CEC5;
+            height: 0;
+            transform: translateY(-4px);
+        }
+
+        /* Punch card stamped ring */
+        .punch-stamp {
+            position: relative;
+        }
+        .punch-stamp::after {
+            content: "";
+            position: absolute;
+            inset: 4px;
+            border-radius: 50%;
+            border: 1.5px dashed #B85333;
+            opacity: 0.9;
+            transform: rotate(-10deg);
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="flex flex-col min-h-full font-sans text-stone-900 bg-cream paper-grain antialiased">
+
+    <!-- Top Notice Banner -->
+    <div class="bg-cream-muted border-b border-cream-border px-4 py-2 text-center text-[11px] font-mono tracking-wider text-stone-600 flex items-center justify-center space-x-2.5">
+        <span class="w-1.5 h-1.5 rounded-full bg-terracotta flex-shrink-0"></span>
+        <span class="font-medium text-stone-900">UIUC Campus Pilot</span>
+        <span class="text-stone-300">•</span>
+        <span>Fall 2026</span>
+        <span class="text-stone-300 hidden sm:inline">•</span>
+        <span class="hidden sm:inline">4–5 Students Per Table</span>
+    </div>
+
+    <!-- Main Navigation -->
+    <header class="border-b border-cream-border bg-white/80 backdrop-blur-md sticky top-0 z-40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand -->
+            <a href="{{ url_for('index') }}" class="flex items-center space-x-2.5 flex-shrink-0 group">
+                <!-- Coffee Ring Emblem -->
+                <svg class="w-5 h-5 text-stone-900 group-hover:text-terracotta transition-colors flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <circle cx="12" cy="12" r="9" stroke-dasharray="54" stroke-dashoffset="4" opacity="0.85"/>
+                    <circle cx="12" cy="12" r="7" opacity="0.3" stroke-width="1"/>
+                </svg>
+                <span class="font-serif font-bold text-xl tracking-tight text-stone-900">Espressume</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-terracotta bg-terracotta-soft px-1.5 py-0.5 rounded border border-terracotta-border">UIUC</span>
+            </a>
+
+            <!-- Nav Links -->
+            <nav class="flex items-center space-x-4 sm:space-x-8 text-xs font-mono">
+                <a href="{{ url_for('index') }}#menu" class="text-stone-600 hover:text-stone-900 transition-colors whitespace-nowrap font-medium">
+                    The Menu
+                </a>
+                <a href="{{ url_for('my_sessions') }}" class="text-stone-600 hover:text-stone-900 transition-colors flex items-center space-x-1.5 whitespace-nowrap font-medium {% if request.path == '/my-sessions' %}text-stone-900 font-bold underline decoration-terracotta decoration-2 underline-offset-4{% endif %}">
+                    <span>Your Tab</span>
+                    {% if user_booking_count > 0 %}
+                        <span class="bg-terracotta text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full">
+                            {{ user_booking_count }}
+                        </span>
+                    {% endif %}
+                </a>
+                <a href="{{ url_for('index') }}#menu" class="bg-stone-900 text-white px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium hover:bg-terracotta transition-colors whitespace-nowrap shadow-sm">
+                    Pull up a chair →
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Flash Messages -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 w-full pt-4">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="p-3 mb-2 text-xs font-mono rounded-lg border flex items-center justify-between
+                        {% if category == 'error' %}
+                            bg-red-50 border-red-200 text-red-900
+                        {% elif category == 'success' %}
+                            bg-terracotta-soft border-terracotta-border text-stone-900
+                        {% else %}
+                            bg-cream-card border-cream-border text-stone-800
+                        {% endif %}">
+                        <div>{{ message }}</div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Refined Café Footer -->
+    <footer class="border-t border-cream-border mt-20 bg-cream-card py-10 text-xs text-stone-500 font-mono">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>
+                <span>Espressume • UIUC Peer Mentorship & Small Group Coffee Chats</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="{{ url_for('index') }}#menu" class="hover:text-stone-900">The Menu</a>
+                <a href="{{ url_for('my_sessions') }}" class="hover:text-stone-900">Your Tab</a>
+                <a href="/admin" class="hover:text-stone-900">Admin</a>
+                <a href="{{ url_for('api_mentors') }}" class="hover:text-stone-900">API</a>
+            </div>
+        </div>
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
